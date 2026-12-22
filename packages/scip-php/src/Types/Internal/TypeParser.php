@@ -32,14 +32,13 @@ use PHPStan\PhpDocParser\Ast\Type\ThisTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\TypeNode;
 use PHPStan\PhpDocParser\Ast\Type\UnionTypeNode;
 use ScipPhp\SymbolNamer;
-use WeakMap;
 
 use function count;
 use function in_array;
 use function ltrim;
 use function str_starts_with;
 
-final class TypeParser
+final readonly class TypeParser
 {
     private const array BUILTIN_TYPES = [
         'void',
@@ -74,11 +73,6 @@ final class TypeParser
         'iterable',
         'resource',
     ];
-
-    /**
-     * @var ?WeakMap<Namespace_, NameContext>
-     */
-    private static ?WeakMap $nameContexts = null;
 
     public function __construct(private SymbolNamer $namer)
     {
@@ -205,34 +199,26 @@ final class TypeParser
             return null;
         }
 
-        self::$nameContexts ??= new WeakMap();
-
-        if (! isset(self::$nameContexts[$ns])) {
-            $nameCtx = new NameContext(new ThrowingErrorHandler());
-            $nameCtx->startNamespace($ns->name);
-
-            foreach ($ns->stmts as $stmt) {
-                if ($stmt instanceof Use_) {
-                    foreach ($stmt->uses as $use) {
-                        $type = $stmt->type | $use->type;
-                        $nameCtx->addAlias($use->name, $use->getAlias()->name, $type, $use->getAttributes());
+        $nameCtx = new NameContext(new ThrowingErrorHandler());
+        $nameCtx->startNamespace($ns->name);
+        foreach ($ns->stmts as $stmt) {
+            if ($stmt instanceof Use_) {
+                foreach ($stmt->uses as $use) {
+                    $type = $stmt->type | $use->type;
+                    $nameCtx->addAlias($use->name, $use->getAlias()->name, $type, $use->getAttributes());
+                }
+            } elseif ($stmt instanceof GroupUse) {
+                foreach ($stmt->uses as $use) {
+                    $origName = Name::concat($stmt->prefix, $use->name);
+                    if ($origName === null) {
+                        continue;
                     }
-                } elseif ($stmt instanceof GroupUse) {
-                    foreach ($stmt->uses as $use) {
-                        $origName = Name::concat($stmt->prefix, $use->name);
-                        if ($origName === null) {
-                            continue;
-                        }
-                        $type = $stmt->type | $use->type;
-                        $nameCtx->addAlias($origName, $use->getAlias()->name, $type, $use->getAttributes());
-                    }
+                    $type = $stmt->type | $use->type;
+                    $nameCtx->addAlias($origName, $use->getAlias()->name, $type, $use->getAttributes());
                 }
             }
-
-            self::$nameContexts[$ns] = $nameCtx;
         }
-
-        return self::$nameContexts[$ns]->getResolvedName($name, Use_::TYPE_NORMAL);
+        return $nameCtx->getResolvedName($name, Use_::TYPE_NORMAL);
     }
 
     private static function nearestClassLike(Node $n): ?ClassLike
@@ -242,7 +228,7 @@ final class TypeParser
                 return $n;
             }
             $n = $n->getAttribute('parent');
-            if ($n === null) {
+            if (!$n instanceof Node) {
                 return null;
             }
         }
@@ -252,7 +238,7 @@ final class TypeParser
     {
         while (true) {
             $n = $n->getAttribute('parent');
-            if ($n === null) {
+            if (!$n instanceof Node) {
                 return null;
             }
             if ($n instanceof Namespace_) {

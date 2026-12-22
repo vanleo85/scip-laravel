@@ -123,6 +123,10 @@ final class FrameworkExternalSymbolFactory
 
     private function packageVersion(string $packageName): string
     {
+        if (!InstalledVersions::isInstalled($packageName)) {
+            return 'unknown';
+        }
+
         return (
             InstalledVersions::getReference($packageName) ?? InstalledVersions::getPrettyVersion($packageName)
             ?? 'unknown'

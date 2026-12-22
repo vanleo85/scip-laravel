@@ -16,18 +16,13 @@ use PhpParser\ParserFactory;
 use RuntimeException;
 use ScipPhp\File\Reader;
 
-final class Parser
+final readonly class Parser
 {
     private ParentConnectingVisitor $parentConnectingVisitor;
 
     private NameResolver $nameResolver;
 
     private PhpParser $parser;
-
-    /**
-     * @var array<string, array{code: non-empty-string, pos: PosResolver, stmts: list<Node>}>
-     */
-    private array $cache = [];
 
     public function __construct()
     {
@@ -40,15 +35,28 @@ final class Parser
      * @param  non-empty-string  $filename
      * @param  Closure(PosResolver, Node): void  $visitor
      */
-    public function traverse(string $filename, Closure $visitor): void
+    public function traverse(string $filename, object $newThis, Closure $visitor): void
     {
-        ['pos' => $pos, 'stmts' => $stmts] = $this->parsed($filename);
+        $code = Reader::read($filename);
+        if ($code === '') {
+            throw new RuntimeException("Cannot parse file: {$filename}.");
+        }
+
+        $stmts = $this->parser->parse($code);
+        if ($stmts === null) {
+            throw new RuntimeException("Cannot parse file: {$filename}.");
+        }
+
+        $pos = new PosResolver($code);
 
         $t = new NodeTraverser(
-            new class ($pos, $visitor) extends NodeVisitorAbstract
+            $this->nameResolver,
+            $this->parentConnectingVisitor,
+            new class ($pos, $newThis, $visitor) extends NodeVisitorAbstract
             {
                 public function __construct(
                     private readonly PosResolver $pos,
+                    private readonly object $newThis,
                     private readonly Closure $visitor,
                 ) {
                 }
@@ -56,48 +64,12 @@ final class Parser
                 #[Override]
                 public function leaveNode(Node $n): ?Node
                 {
-                    ($this->visitor)($this->pos, $n);
+                    $this->visitor->call($this->newThis, $this->pos, $n);
                     return null;
                 }
             },
         );
 
         $t->traverse($stmts);
-    }
-
-    /**
-     * @param non-empty-string $filename
-     * @return array{code: non-empty-string, pos: PosResolver, stmts: list<Node>}
-     */
-    private function parsed(string $filename): array
-    {
-        $code = Reader::read($filename);
-
-        if ($code === '') {
-            throw new RuntimeException("Cannot parse file: {$filename}.");
-        }
-
-        $cached = $this->cache[$filename] ?? null;
-
-        if ($cached !== null && $cached['code'] === $code) {
-            return $cached;
-        }
-
-        $stmts = $this->parser->parse($code);
-
-        if ($stmts === null) {
-            throw new RuntimeException("Cannot parse file: {$filename}.");
-        }
-
-        $resolver = new NodeTraverser(
-            $this->nameResolver,
-            $this->parentConnectingVisitor,
-        );
-
-        return $this->cache[$filename] = [
-            'code' => $code,
-            'pos' => new PosResolver($code),
-            'stmts' => $resolver->traverse($stmts),
-        ];
     }
 }

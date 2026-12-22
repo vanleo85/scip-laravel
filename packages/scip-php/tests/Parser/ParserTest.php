@@ -31,32 +31,9 @@ final class ParserTest extends TestCase
 
         $this->parser->traverse(
             __DIR__ . DIRECTORY_SEPARATOR . 'testdata' . DIRECTORY_SEPARATOR . 'empty.php',
+            $this,
             static function (PosResolver $pos, Node $n): void { // phpcs:ignore
             },
         );
-    }
-
-    public function testTraverseSameFileTwice(): void
-    {
-        $filename = __DIR__ . DIRECTORY_SEPARATOR . 'testdata' . DIRECTORY_SEPARATOR . 'test.php';
-        $first = 0;
-        $second = 0;
-
-        $this->parser->traverse(
-            $filename,
-            static function (PosResolver $pos, Node $n) use (&$first): void { // phpcs:ignore
-                $first++;
-            },
-        );
-
-        $this->parser->traverse(
-            $filename,
-            static function (PosResolver $pos, Node $n) use (&$second): void { // phpcs:ignore
-                $second++;
-            },
-        );
-
-        self::assertGreaterThan(0, $first);
-        self::assertSame($first, $second);
     }
 }

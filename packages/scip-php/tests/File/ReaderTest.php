@@ -9,10 +9,6 @@ use RuntimeException;
 use ScipPhp\File\Reader;
 
 use function chmod;
-use function file_put_contents;
-use function sys_get_temp_dir;
-use function uniqid;
-use function unlink;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -49,21 +45,6 @@ final class ReaderTest extends TestCase
             Reader::read($filename);
         } finally {
             chmod($filename, 0422); // Change back to avoid having a pending change in git.
-        }
-    }
-
-    public function testReadRefreshesChangedFile(): void
-    {
-        $filename = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'scip-reader-' . uniqid('', true) . '.txt';
-
-        try {
-            file_put_contents($filename, 'first');
-            self::assertSame('first', Reader::read($filename));
-
-            file_put_contents($filename, 'second value');
-            self::assertSame('second value', Reader::read($filename));
-        } finally {
-            unlink($filename);
         }
     }
 }

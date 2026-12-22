@@ -169,10 +169,12 @@ final class IndexPipeline
 
     private function toolVersion(): string
     {
-        return (
-            InstalledVersions::getPrettyVersion(
-                'bnomei/scip-laravel',
-            ) ?? InstalledVersions::getRootPackage()['pretty_version'] ?? 'dev-main'
-        );
+        foreach (['vanleo85/scip-laravel', 'bnomei/scip-laravel'] as $package) {
+            if (InstalledVersions::isInstalled($package)) {
+                return InstalledVersions::getPrettyVersion($package) ?? 'dev-main';
+            }
+        }
+
+        return InstalledVersions::getRootPackage()['pretty_version'] ?? 'dev-main';
     }
 }

@@ -3,7 +3,25 @@
 
 declare(strict_types=1);
 
-require $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
+$autoloadCandidates = [
+    $_composer_autoload_path ?? null,
+    __DIR__ . '/../../../autoload.php',
+    __DIR__ . '/../vendor/autoload.php',
+];
+
+$loaded = false;
+foreach ($autoloadCandidates as $autoload) {
+    if ($autoload !== null && is_file($autoload)) {
+        require $autoload;
+        $loaded = true;
+        break;
+    }
+}
+
+if (!$loaded) {
+    fwrite(STDERR, "scip-laravel: cannot find Composer autoloader.\n");
+    exit(1);
+}
 
 use Bnomei\ScipLaravel\Console\IndexCommand;
 

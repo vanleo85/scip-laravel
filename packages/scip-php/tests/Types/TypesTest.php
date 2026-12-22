@@ -28,7 +28,6 @@ use ScipPhp\File\Reader;
 use ScipPhp\SymbolNamer;
 use ScipPhp\Types\Types;
 
-use function in_array;
 use function str_ends_with;
 
 use const DIRECTORY_SEPARATOR;
@@ -41,10 +40,12 @@ final class TypesTest extends TestCase
 
     private Parser $parser;
 
-    /** @var array<non-empty-string, list<Stmt>> */
+    /** @var array<non-empty-string, array<array-key, Stmt>> */
     private array $stmts;
 
     private Types $types;
+
+    private SymbolNamer $namer;
 
     #[Override]
     protected function setUp(): void
@@ -57,6 +58,7 @@ final class TypesTest extends TestCase
         $composer = new Composer(self::TESTDATA_DIR);
         $namer = new SymbolNamer($composer);
 
+        $this->namer = $namer;
         $this->types = new Types($composer, $namer);
         $this->types->collect(...$composer->projectFiles());
     }
@@ -218,6 +220,101 @@ final class TypesTest extends TestCase
      * @param  non-empty-string  $name
      * @param  ?non-empty-string  $def
      */
+    public function testGetParentMethodSymbols(): void
+    {
+        $child = $this->findClassSymbol('OverrideChild');
+        $middle = $this->findClassSymbol('OverrideMiddle');
+        $impl = $this->findClassSymbol('RelationshipTestClass');
+        self::assertNotNull($child);
+        self::assertNotNull($middle);
+        self::assertNotNull($impl);
+
+        $parents = $this->types->getParentMethodSymbols($child, 'process');
+        self::assertCount(2, $parents);
+        $joined = implode(' ', $parents);
+        self::assertStringContainsString('OverrideMiddle#process', $joined);
+        self::assertStringContainsString('OverrideBase#process', $joined);
+
+        $middleParents = $this->types->getParentMethodSymbols($middle, 'process');
+        self::assertCount(1, $middleParents);
+        self::assertStringContainsString('OverrideBase#process', $middleParents[0]);
+
+        self::assertCount(0, $this->types->getParentMethodSymbols($child, 'nonExistentMethod'));
+
+        $iface = $this->types->getParentMethodSymbols($impl, 'run');
+        self::assertCount(1, $iface);
+        self::assertStringContainsString('RelationshipTestInterface#run', $iface[0]);
+    }
+
+    public function testPropertyHookDoesNotThrowAndNamesGetSet(): void
+    {
+        $hooks = $this->findNodes(
+            'PropertyHookSample.php',
+            static fn (Node $n): bool => $n instanceof \PhpParser\Node\PropertyHook,
+        );
+        self::assertCount(2, $hooks);
+
+        $suffixes = [];
+        foreach ($hooks as $hook) {
+            $symbol = $this->namer->name($hook);
+            self::assertNotNull($symbol, 'PropertyHook must be named');
+            self::assertStringContainsString('#$isNotification.', $symbol);
+            self::assertStringEndsWith('().', $symbol);
+            $suffixes[] = $symbol;
+        }
+
+        $joined = implode(' ', $suffixes);
+        self::assertStringContainsString('.get().', $joined);
+        self::assertStringContainsString('.set().', $joined);
+
+        // collect() over the fixture must not throw LogicException
+        $defs = $this->typeDefs();
+        $foundClass = false;
+        foreach (array_keys($defs) as $key) {
+            if (str_ends_with((string) $key, 'TestData/PropertyHookSample#')) {
+                $foundClass = true;
+                break;
+            }
+        }
+        self::assertTrue($foundClass, 'PropertyHookSample class must be in defs');
+    }
+
+
+    /** @return ?non-empty-string */
+    private function findClassSymbol(string $className): ?string
+    {
+        foreach (array_keys($this->typeDefs()) as $symbol) {
+            $symbol = (string) $symbol;
+            if (str_ends_with($symbol, "/{$className}#")) {
+                /** @var non-empty-string */
+                return $symbol;
+            }
+        }
+        return null;
+    }
+
+    /** @return list<Node> */
+    private function findNodes(string $filename, callable $filter): array
+    {
+        $path = self::TESTDATA_DIR . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . $filename;
+        $code = Reader::read($path);
+        $stmts = $this->parser->parse($code);
+        self::assertNotNull($stmts);
+        $finder = new FindingVisitor($filter);
+        $traverser = new NodeTraverser(new NameResolver(), new ParentConnectingVisitor(), $finder);
+        $traverser->traverse($stmts);
+        /** @var list<Node> */
+        return $finder->getFoundNodes();
+    }
+
+    /** @return array<string, mixed> */
+    private function typeDefs(): array
+    {
+        $reflection = new \ReflectionClass($this->types);
+        $property = $reflection->getProperty('defs');
+        return $property->getValue($this->types);
+    }
+
     private function assertName(string $filename, string $name, int $line, ?string $def): void
     {
         $x = $this->findNode(
@@ -267,28 +364,24 @@ final class TypesTest extends TestCase
      */
     private function assertMethCall(string $filename, string $name, int $line, ?string $def): void
     {
-        $classes = [MethodCall::class, NullsafeMethodCall::class, StaticCall::class];
         $x = $this->findNode(
             $filename,
             $line,
-            static fn(Node $n): bool => in_array($n::class, $classes, true)
-                && isset($n->name)
+            static fn(Node $n): bool => (
+                $n instanceof MethodCall
+                || $n instanceof NullsafeMethodCall
+                || $n instanceof StaticCall
+            )
                 && $n->name instanceof Identifier
                 && $n->name->toString() === $name,
         );
 
-        self::assertContains($x::class, $classes);
-        self::assertTrue(isset($x->name));
+        self::assertContains($x::class, [MethodCall::class, NullsafeMethodCall::class, StaticCall::class]);
         self::assertInstanceOf(Identifier::class, $x->name);
 
-        if ($x instanceof StaticCall) {
-            $d = $this->types->methDef($x->class, $name);
-        } elseif ($x instanceof MethodCall || $x instanceof NullsafeMethodCall) {
-            $d = $this->types->methDef($x->var, $name);
-        } else {
-            $class = $x::class;
-            self::fail("Unexpected class: {$class}.");
-        }
+        $d = $x instanceof StaticCall
+            ? $this->types->methDef($x->class, $name)
+            : $this->types->methDef($x->var, $name);
 
         if ($def !== null) {
             self::assertNotNull($d);
@@ -305,28 +398,28 @@ final class TypesTest extends TestCase
      */
     private function assertPropFetch(string $filename, string $name, int $line, string $def): void
     {
-        $classes = [PropertyFetch::class, NullsafePropertyFetch::class, StaticPropertyFetch::class];
         $x = $this->findNode(
             $filename,
             $line,
-            static fn(Node $n): bool => in_array($n::class, $classes, true)
+            static fn(Node $n): bool => (
+                $n instanceof PropertyFetch
+                || $n instanceof NullsafePropertyFetch
+                || $n instanceof StaticPropertyFetch
+            )
                 && isset($n->name)
                 && $n->name instanceof Identifier
                 && $n->name->toString() === $name,
         );
 
-        self::assertContains($x::class, $classes);
-        self::assertTrue(isset($x->name));
+        self::assertContains(
+            $x::class,
+            [PropertyFetch::class, NullsafePropertyFetch::class, StaticPropertyFetch::class],
+        );
         self::assertInstanceOf(Identifier::class, $x->name);
 
-        if ($x instanceof StaticPropertyFetch) {
-            $d = $this->types->propDef($x->class, $name);
-        } elseif ($x instanceof PropertyFetch || $x instanceof NullsafePropertyFetch) {
-            $d = $this->types->propDef($x->var, $name);
-        } else {
-            $class = $x::class;
-            self::fail("Unexpected class: {$class}.");
-        }
+        $d = $x instanceof StaticPropertyFetch
+            ? $this->types->propDef($x->class, $name)
+            : $this->types->propDef($x->var, $name);
 
         self::assertNotNull($d);
         self::assertStringEndsWith($def, $d);

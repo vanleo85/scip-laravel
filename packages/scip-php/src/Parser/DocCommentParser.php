@@ -19,23 +19,19 @@ use PHPStan\PhpDocParser\ParserConfig;
 
 use function count;
 
-final class DocCommentParser
+final readonly class DocCommentParser
 {
-    /** @var array<string, PhpDocNode> */
-    private static array $cache = [];
-
     private PhpDocParser $parser;
 
     private Lexer $lexer;
 
     public function __construct()
     {
-        $usedAttributes = ['lines' => true, 'indexes' => true];
-        $config = new ParserConfig($usedAttributes);
+        $config = new ParserConfig(usedAttributes: ['lines' => true, 'indexes' => true]);
+        $this->lexer = new Lexer($config);
         $constExprParser = new ConstExprParser($config);
         $typeParser = new TypeParser($config, $constExprParser);
         $this->parser = new PhpDocParser($config, $typeParser, $constExprParser);
-        $this->lexer = new Lexer($config);
     }
 
     public function parsePropertyType(Node $node): ?TypeNode
@@ -66,7 +62,7 @@ final class DocCommentParser
         return $tags[0]->type;
     }
 
-    /** @return array<string, PropertyTagValueNode> */
+    /** @return array<array-key, PropertyTagValueNode> */
     public function parseProperties(Node $node): array
     {
         $doc = $node->getDocComment();
@@ -81,7 +77,7 @@ final class DocCommentParser
         ];
     }
 
-    /** @return array<string, MethodTagValueNode> */
+    /** @return array<array-key, MethodTagValueNode> */
     public function parseMethods(Node $node): array
     {
         $doc = $node->getDocComment();
@@ -95,14 +91,8 @@ final class DocCommentParser
     private function parse(Doc $doc): PhpDocNode
     {
         $comment = $doc->getText();
-
-        if (isset(self::$cache[$comment])) {
-            return self::$cache[$comment];
-        }
-
         $tokens = $this->lexer->tokenize($comment);
         $iterator = new TokenIterator($tokens);
-
-        return self::$cache[$comment] = $this->parser->parse($iterator);
+        return $this->parser->parse($iterator);
     }
 }

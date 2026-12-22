@@ -59,7 +59,7 @@ final class Types
 
     private readonly DocCommentParser $docCommentParser;
 
-    /** @var array<non-empty-string, array<int, non-empty-string>> */
+    /** @var array<non-empty-string, list<non-empty-string>> */
     private array $uppers;
 
     /** @var array<non-empty-string, ?Type> */
@@ -71,9 +71,8 @@ final class Types
     public function __construct(
         private readonly Composer $composer,
         private readonly SymbolNamer $namer,
-        ?Parser $parser = null,
     ) {
-        $this->parser = $parser ?? new Parser();
+        $this->parser = new Parser();
         $this->typeParser = new TypeParser($namer);
         $this->docCommentParser = new DocCommentParser();
         $this->uppers = [];
@@ -143,6 +142,31 @@ final class Types
             $type->flatten(),
             fn(string $t): string => $this->namer->nameMeth($t, $meth),
         );
+    }
+
+    /**
+     * Parent method symbols that the given method overrides or implements.
+     *
+     * @param  non-empty-string  $classSymbol
+     * @param  non-empty-string  $methodName
+     * @return list<non-empty-string>
+     */
+    public function getParentMethodSymbols(string $classSymbol, string $methodName): array
+    {
+        $parentMethods = [];
+        $uppers = $this->uppers[$classSymbol] ?? [];
+        foreach ($uppers as $parentSymbol) {
+            $parentMethodSymbol = $this->namer->nameMeth($parentSymbol, $methodName);
+            if (array_key_exists($parentMethodSymbol, $this->defs)) {
+                $parentMethods[] = $parentMethodSymbol;
+            }
+            foreach ($this->getParentMethodSymbols($parentSymbol, $methodName) as $gpMethod) {
+                if (!in_array($gpMethod, $parentMethods, true)) {
+                    $parentMethods[] = $gpMethod;
+                }
+            }
+        }
+        return $parentMethods;
     }
 
     private function type(Expr|Name $x): ?Type
@@ -267,6 +291,9 @@ final class Types
             return null;
         }
         $name = $this->findDef($x, $t->flatten(), $name);
+        if ($name === null) {
+            return null;
+        }
         return $this->defs[$name] ?? null;
     }
 
@@ -302,7 +329,7 @@ final class Types
             if (isset($this->seenDepFiles[$f])) {
                 return null;
             }
-            $this->parser->traverse($f, $this->collectDefs(...));
+            $this->parser->traverse($f, $this, $this->collectDefs(...));
             $this->seenDepFiles[$f] = true;
             $type = $this->type($x);
             if ($type !== null) {
@@ -316,7 +343,7 @@ final class Types
     public function collect(string ...$filenames): void
     {
         foreach ($filenames as $f) {
-            $this->parser->traverse($f, $this->collectDefs(...));
+            $this->parser->traverse($f, $this, $this->collectDefs(...));
         }
     }
 

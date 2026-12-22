@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
-use Bnomei\ScipLaravel\Blade\VoltBladePreamble;
-use Bnomei\ScipLaravel\Blade\VoltBladePreambleParser;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Blade\VoltBladePreamble;
+use Vanleo85\ScipLaravel\Blade\VoltBladePreambleParser;
 use PhpParser\Error;
 use PhpParser\Node;
 use PhpParser\Node\Expr\Array_;

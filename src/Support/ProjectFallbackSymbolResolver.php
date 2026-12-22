@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use PhpParser\Error;
 use PhpParser\Node;
 use PhpParser\Node\Name;

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Application;
+namespace Vanleo85\ScipLaravel\Tests\Application;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Application\RangerSnapshot;
-use Bnomei\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder;
-use Bnomei\ScipLaravel\Config\RuntimeConfiguration;
-use Bnomei\ScipLaravel\Config\RuntimeMode;
-use Bnomei\ScipLaravel\Support\DiagnosticsSink;
-use Bnomei\ScipLaravel\Support\RuntimeCacheRegistry;
-use Bnomei\ScipLaravel\Support\SurveyorMetadataRepository;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Application\RangerSnapshot;
+use Vanleo85\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder;
+use Vanleo85\ScipLaravel\Config\RuntimeConfiguration;
+use Vanleo85\ScipLaravel\Config\RuntimeMode;
+use Vanleo85\ScipLaravel\Support\DiagnosticsSink;
+use Vanleo85\ScipLaravel\Support\RuntimeCacheRegistry;
+use Vanleo85\ScipLaravel\Support\SurveyorMetadataRepository;
 use Illuminate\Container\Container;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Routing\Router;

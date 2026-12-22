@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Application;
+namespace Vanleo85\ScipLaravel\Tests\Application;
 
-use Bnomei\ScipLaravel\Application\RangerSnapshotFactory;
+use Vanleo85\ScipLaravel\Application\RangerSnapshotFactory;
 use PHPUnit\Framework\TestCase;
 
 use function array_map;

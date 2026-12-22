@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Application;
+namespace Vanleo85\ScipLaravel\Application;
 
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
 
 use function array_values;
 

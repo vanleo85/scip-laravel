@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Unit\Blade;
+namespace Vanleo85\ScipLaravel\Tests\Unit\Blade;
 
-use Bnomei\ScipLaravel\Blade\BladeDirectiveScanner;
-use Bnomei\ScipLaravel\Blade\BladeLocalSymbolDeclaration;
-use Bnomei\ScipLaravel\Blade\BladeLocalSymbolScanner;
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
-use Bnomei\ScipLaravel\Support\SourceRange;
+use Vanleo85\ScipLaravel\Blade\BladeDirectiveScanner;
+use Vanleo85\ScipLaravel\Blade\BladeLocalSymbolDeclaration;
+use Vanleo85\ScipLaravel\Blade\BladeLocalSymbolScanner;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Support\SourceRange;
 use PHPUnit\Framework\TestCase;
 
 final class BladeScannerCacheTest extends TestCase

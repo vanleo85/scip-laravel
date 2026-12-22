@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
 use Laravel\Ranger\Validation\Rule as RangerRule;
 use PhpParser\Node\Arg;

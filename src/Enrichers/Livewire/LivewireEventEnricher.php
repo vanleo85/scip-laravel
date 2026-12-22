@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Enrichers\Livewire;
+namespace Vanleo85\ScipLaravel\Enrichers\Livewire;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\Enricher;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
-use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Bnomei\ScipLaravel\Support\LivewireEventExtractor;
-use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Bnomei\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\Enricher;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Vanleo85\ScipLaravel\Support\LivewireEventExtractor;
+use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Vanleo85\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
 use Scip\Occurrence;
 use Scip\SymbolInformation;
 use Scip\SymbolRole;

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Application;
+namespace Vanleo85\ScipLaravel\Tests\Application;
 
-use Bnomei\ScipLaravel\Application\LaravelBootstrapper;
-use Bnomei\ScipLaravel\Application\LaravelToolingRegistrar;
-use Bnomei\ScipLaravel\Application\ProjectRouteAnalysisScope;
-use Bnomei\ScipLaravel\Application\ProjectScopedFormRequests;
-use Bnomei\ScipLaravel\Application\ProjectScopedResponse;
-use Bnomei\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
+use Vanleo85\ScipLaravel\Application\LaravelBootstrapper;
+use Vanleo85\ScipLaravel\Application\LaravelToolingRegistrar;
+use Vanleo85\ScipLaravel\Application\ProjectRouteAnalysisScope;
+use Vanleo85\ScipLaravel\Application\ProjectScopedFormRequests;
+use Vanleo85\ScipLaravel\Application\ProjectScopedResponse;
+use Vanleo85\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
 use Laravel\Ranger\Collectors\FormRequests;
 use Laravel\Ranger\Collectors\Response;
 use Laravel\Ranger\Collectors\Routes;

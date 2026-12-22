@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
 
 final class RuntimeCacheRegistry
 {
@@ -12,10 +12,10 @@ final class RuntimeCacheRegistry
     {
         BladeRuntimeCache::reset();
         ProjectPhpAnalysisCache::reset();
-        \Bnomei\ScipLaravel\Application\BladeClassComponentInventoryBuilder::reset();
-        \Bnomei\ScipLaravel\Application\FluxComponentContractInventoryBuilder::reset();
-        \Bnomei\ScipLaravel\Application\LivewireComponentInventoryBuilder::reset();
-        \Bnomei\ScipLaravel\Application\PrefixedAnonymousComponentInventoryBuilder::reset();
+        \Vanleo85\ScipLaravel\Application\BladeClassComponentInventoryBuilder::reset();
+        \Vanleo85\ScipLaravel\Application\FluxComponentContractInventoryBuilder::reset();
+        \Vanleo85\ScipLaravel\Application\LivewireComponentInventoryBuilder::reset();
+        \Vanleo85\ScipLaravel\Application\PrefixedAnonymousComponentInventoryBuilder::reset();
         RouteParameterContractInventoryBuilder::reset();
         PhpLiteralCallFinder::reset();
         PhpLiteralInstantiationFinder::reset();
@@ -23,6 +23,6 @@ final class RuntimeCacheRegistry
         RouteDepthExtractor::reset();
         PolicyClassResolver::reset();
         ProjectFallbackSymbolResolver::reset();
-        \Bnomei\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder::reset();
+        \Vanleo85\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder::reset();
     }
 }

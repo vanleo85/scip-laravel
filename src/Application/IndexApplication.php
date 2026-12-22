@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Application;
+namespace Vanleo85\ScipLaravel\Application;
 
-use Bnomei\ScipLaravel\Config\ConfigLoader;
-use Bnomei\ScipLaravel\Console\CliInput;
-use Bnomei\ScipLaravel\Pipeline\IndexPipeline;
-use Bnomei\ScipLaravel\Runtime\RuntimeModeApplier;
+use Vanleo85\ScipLaravel\Config\ConfigLoader;
+use Vanleo85\ScipLaravel\Console\CliInput;
+use Vanleo85\ScipLaravel\Pipeline\IndexPipeline;
+use Vanleo85\ScipLaravel\Runtime\RuntimeModeApplier;
 
 final class IndexApplication
 {

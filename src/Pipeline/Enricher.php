@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline;
+namespace Vanleo85\ScipLaravel\Pipeline;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
 
 interface Enricher
 {

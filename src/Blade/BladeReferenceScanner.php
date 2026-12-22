@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Blade;
+namespace Vanleo85\ScipLaravel\Blade;
 
-use Bnomei\ScipLaravel\Support\SourceRangeFactory;
+use Vanleo85\ScipLaravel\Support\SourceRangeFactory;
 
 use function array_values;
 use function preg_match_all;

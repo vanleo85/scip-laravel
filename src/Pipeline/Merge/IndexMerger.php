@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline\Merge;
+namespace Vanleo85\ScipLaravel\Pipeline\Merge;
 
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
 use Scip\Diagnostic;
 use Scip\Document;
 use Scip\Index;

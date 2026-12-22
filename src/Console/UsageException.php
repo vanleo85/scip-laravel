@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Console;
+namespace Vanleo85\ScipLaravel\Console;
 
 use InvalidArgumentException;
 

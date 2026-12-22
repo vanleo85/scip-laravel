@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Config;
+namespace Vanleo85\ScipLaravel\Config;
 
 enum RuntimeMode: string
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Unit\Support;
+namespace Vanleo85\ScipLaravel\Tests\Unit\Support;
 
-use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
 use PHPUnit\Framework\TestCase;
 
 use function bin2hex;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
 use Illuminate\Foundation\Http\FormRequest;
 use PhpParser\Node;

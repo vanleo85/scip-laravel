@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Application;
+namespace Vanleo85\ScipLaravel\Application;
 
-use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
 use Illuminate\View\Component;
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;

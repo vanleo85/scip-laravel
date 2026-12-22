@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline;
+namespace Vanleo85\ScipLaravel\Pipeline;
 
-use Bnomei\ScipLaravel\Support\PipelineWarning;
+use Vanleo85\ScipLaravel\Support\PipelineWarning;
 use Scip\Document;
 use Scip\SymbolInformation;
 

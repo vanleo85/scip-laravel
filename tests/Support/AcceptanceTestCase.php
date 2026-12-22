@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Support;
+namespace Vanleo85\ScipLaravel\Tests\Support;
 
-use Bnomei\ScipLaravel\Application\ExecutionResult;
-use Bnomei\ScipLaravel\Application\IndexApplication;
-use Bnomei\ScipLaravel\Console\CliInput;
-use Bnomei\ScipLaravel\Pipeline\IndexPipeline;
+use Vanleo85\ScipLaravel\Application\ExecutionResult;
+use Vanleo85\ScipLaravel\Application\IndexApplication;
+use Vanleo85\ScipLaravel\Console\CliInput;
+use Vanleo85\ScipLaravel\Pipeline\IndexPipeline;
 use PHPUnit\Framework\TestCase;
 use Scip\SymbolRole;
 use Throwable;

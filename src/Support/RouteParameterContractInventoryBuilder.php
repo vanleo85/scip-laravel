@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Support;
+namespace Vanleo85\ScipLaravel\Support;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Reflector;
 use Laravel\Ranger\Components\Route as RangerRoute;

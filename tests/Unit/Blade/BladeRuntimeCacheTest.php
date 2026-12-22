@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Unit\Blade;
+namespace Vanleo85\ScipLaravel\Tests\Unit\Blade;
 
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
 use PHPUnit\Framework\TestCase;
 
 final class BladeRuntimeCacheTest extends TestCase

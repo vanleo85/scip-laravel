@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Integration;
+namespace Vanleo85\ScipLaravel\Tests\Integration;
 
-use Bnomei\ScipLaravel\Console\IndexCommand;
-use Bnomei\ScipLaravel\Tests\Support\AcceptanceTestCase;
-use Bnomei\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
-use Bnomei\ScipLaravel\Tests\Support\ThrowingEnricher;
+use Vanleo85\ScipLaravel\Console\IndexCommand;
+use Vanleo85\ScipLaravel\Tests\Support\AcceptanceTestCase;
+use Vanleo85\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
+use Vanleo85\ScipLaravel\Tests\Support\ThrowingEnricher;
 use RuntimeException;
 
 use function fclose;
@@ -68,7 +68,7 @@ final class RuntimeModesAcceptanceTest extends AcceptanceTestCase
         $script = sprintf(<<<'PHP'
             require 'vendor/autoload.php';
 
-            $command = new Bnomei\ScipLaravel\Console\IndexCommand();
+            $command = new Vanleo85\ScipLaravel\Console\IndexCommand();
 
             exit($command->run([
                 'bin/scip-laravel',
@@ -145,12 +145,12 @@ final class RuntimeModesAcceptanceTest extends AcceptanceTestCase
         $script = sprintf(<<<'PHP'
             require 'vendor/autoload.php';
 
-            $application = new Bnomei\ScipLaravel\Application\IndexApplication(
-                pipeline: new Bnomei\ScipLaravel\Pipeline\IndexPipeline(
-                    enrichers: [new Bnomei\ScipLaravel\Tests\Support\ThrowingEnricher('views')],
+            $application = new Vanleo85\ScipLaravel\Application\IndexApplication(
+                pipeline: new Vanleo85\ScipLaravel\Pipeline\IndexPipeline(
+                    enrichers: [new Vanleo85\ScipLaravel\Tests\Support\ThrowingEnricher('views')],
                 ),
             );
-            $command = new Bnomei\ScipLaravel\Console\IndexCommand(application: $application);
+            $command = new Vanleo85\ScipLaravel\Console\IndexCommand(application: $application);
 
             exit($command->run([
                 'bin/scip-laravel',

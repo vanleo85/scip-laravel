@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Application;
+namespace Vanleo85\ScipLaravel\Application;
 
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
-use Bnomei\ScipLaravel\Blade\VoltBladePreambleParser;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Blade\VoltBladePreambleParser;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
 use PhpParser\Error;
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;

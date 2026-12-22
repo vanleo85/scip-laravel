@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline\Baseline;
+namespace Vanleo85\ScipLaravel\Pipeline\Baseline;
 
 use RuntimeException;
 

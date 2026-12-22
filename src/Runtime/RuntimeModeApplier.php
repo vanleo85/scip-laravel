@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Runtime;
+namespace Vanleo85\ScipLaravel\Runtime;
 
-use Bnomei\ScipLaravel\Config\RuntimeConfiguration;
-use Bnomei\ScipLaravel\Config\RuntimeMode;
+use Vanleo85\ScipLaravel\Config\RuntimeConfiguration;
+use Vanleo85\ScipLaravel\Config\RuntimeMode;
 
 use function array_key_exists;
 use function dirname;

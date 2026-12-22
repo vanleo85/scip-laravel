@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Enrichers\Authorization;
+namespace Vanleo85\ScipLaravel\Enrichers\Authorization;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Blade\BladeDirectiveScanner;
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\Enricher;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
-use Bnomei\ScipLaravel\Support\PolicyClassResolver;
-use Bnomei\ScipLaravel\Support\ProjectFallbackSymbolResolver;
-use Bnomei\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
-use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Blade\BladeDirectiveScanner;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\Enricher;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Support\PolicyClassResolver;
+use Vanleo85\ScipLaravel\Support\ProjectFallbackSymbolResolver;
+use Vanleo85\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
+use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use ReflectionClass;
 use ReflectionException;
 use Scip\Occurrence;

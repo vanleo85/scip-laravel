@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline;
+namespace Vanleo85\ScipLaravel\Pipeline;
 
 use Scip\SymbolInformation;
 

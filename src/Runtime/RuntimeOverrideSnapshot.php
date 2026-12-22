@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Runtime;
+namespace Vanleo85\ScipLaravel\Runtime;
 
 final class RuntimeOverrideSnapshot
 {

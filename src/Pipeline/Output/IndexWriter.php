@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Pipeline\Output;
+namespace Vanleo85\ScipLaravel\Pipeline\Output;
 
 use RuntimeException;
 use Scip\Index;

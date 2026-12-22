@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Symbols;
+namespace Vanleo85\ScipLaravel\Symbols;
 
 use function preg_match;
 use function preg_replace;

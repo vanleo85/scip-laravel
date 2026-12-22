@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Enrichers\Routes;
+namespace Vanleo85\ScipLaravel\Enrichers\Routes;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Blade\BladeDirectiveScanner;
-use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\Enricher;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
-use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Bnomei\ScipLaravel\Support\ControllerRouteParameterFinder;
-use Bnomei\ScipLaravel\Support\PhpLiteralCallFinder;
-use Bnomei\ScipLaravel\Support\PhpLiteralMethodCallFinder;
-use Bnomei\ScipLaravel\Support\PhpRouteDeclarationFinder;
-use Bnomei\ScipLaravel\Support\RouteParameterContractInventoryBuilder;
-use Bnomei\ScipLaravel\Support\SourceRange;
-use Bnomei\ScipLaravel\Support\SurveyorTypeFormatter;
-use Bnomei\ScipLaravel\Support\TopLevelTypeContractFormatter;
-use Bnomei\ScipLaravel\Support\ValidationRuleFormatter;
-use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Blade\BladeDirectiveScanner;
+use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\Enricher;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Vanleo85\ScipLaravel\Support\ControllerRouteParameterFinder;
+use Vanleo85\ScipLaravel\Support\PhpLiteralCallFinder;
+use Vanleo85\ScipLaravel\Support\PhpLiteralMethodCallFinder;
+use Vanleo85\ScipLaravel\Support\PhpRouteDeclarationFinder;
+use Vanleo85\ScipLaravel\Support\RouteParameterContractInventoryBuilder;
+use Vanleo85\ScipLaravel\Support\SourceRange;
+use Vanleo85\ScipLaravel\Support\SurveyorTypeFormatter;
+use Vanleo85\ScipLaravel\Support\TopLevelTypeContractFormatter;
+use Vanleo85\ScipLaravel\Support\ValidationRuleFormatter;
+use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use Illuminate\Support\Reflector;
 use Laravel\Ranger\Components\InertiaResponse;
 use Laravel\Ranger\Components\JsonResponse;
@@ -547,7 +547,7 @@ final class RouteEnricher implements Enricher
     private function routeSymbolDocumentation(
         LaravelContext $context,
         object $route,
-        ?\Bnomei\ScipLaravel\Support\PhpRouteDeclaration $declaration = null,
+        ?\Vanleo85\ScipLaravel\Support\PhpRouteDeclaration $declaration = null,
         array &$analysisCache = [],
         array $routeParameterContracts = [],
     ): array {
@@ -598,9 +598,9 @@ final class RouteEnricher implements Enricher
     }
 
     /**
-     * @param list<\Bnomei\ScipLaravel\Support\PhpRouteDeclaration> $declarations
+     * @param list<\Vanleo85\ScipLaravel\Support\PhpRouteDeclaration> $declarations
      * @param array<string, object> $discoveredRoutes
-     * @return list<\Bnomei\ScipLaravel\Support\PhpRouteDeclaration>
+     * @return list<\Vanleo85\ScipLaravel\Support\PhpRouteDeclaration>
      */
     private function expandedDeclarations(array $declarations, array $discoveredRoutes): array
     {
@@ -620,7 +620,7 @@ final class RouteEnricher implements Enricher
             }
 
             foreach ($this->matchedResourceRoutes($declaration, $discoveredRoutes) as $name => $route) {
-                $expanded[] = new \Bnomei\ScipLaravel\Support\PhpRouteDeclaration(
+                $expanded[] = new \Vanleo85\ScipLaravel\Support\PhpRouteDeclaration(
                     filePath: $declaration->filePath,
                     uriLiteral: $route->uri(),
                     nameLiteral: $name,
@@ -645,7 +645,7 @@ final class RouteEnricher implements Enricher
      * @return array<string, RangerRoute>
      */
     private function matchedResourceRoutes(
-        \Bnomei\ScipLaravel\Support\PhpRouteDeclaration $declaration,
+        \Vanleo85\ScipLaravel\Support\PhpRouteDeclaration $declaration,
         array $discoveredRoutes,
     ): array {
         $matched = [];
@@ -738,7 +738,7 @@ final class RouteEnricher implements Enricher
         return $symbols;
     }
 
-    private function declarationViewName(\Bnomei\ScipLaravel\Support\PhpRouteDeclaration $declaration): ?string
+    private function declarationViewName(\Vanleo85\ScipLaravel\Support\PhpRouteDeclaration $declaration): ?string
     {
         if (is_string($declaration->viewName) && $declaration->viewName !== '') {
             return $declaration->viewName;
@@ -938,7 +938,7 @@ final class RouteEnricher implements Enricher
     }
 
     /**
-     * @param list<\Bnomei\ScipLaravel\Support\RouteParameterContract> $contracts
+     * @param list<\Vanleo85\ScipLaravel\Support\RouteParameterContract> $contracts
      */
     private function routeParameterDocumentationFromContracts(array $contracts): ?string
     {
@@ -986,7 +986,7 @@ final class RouteEnricher implements Enricher
         string $routeName,
         RangerRoute $route,
         string $routeSymbol,
-        \Bnomei\ScipLaravel\Support\PhpRouteDeclaration $definition,
+        \Vanleo85\ScipLaravel\Support\PhpRouteDeclaration $definition,
         array &$analysisCache,
     ): array {
         $patches = [];

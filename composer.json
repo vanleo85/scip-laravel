@@ -38,7 +38,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Bnomei\\ScipLaravel\\": "src/",
+            "Vanleo85\\ScipLaravel\\": "src/",
             "GPBMetadata\\": "packages/scip-php/src/Bindings/GPBMetadata/",
             "Scip\\": "packages/scip-php/src/Bindings/Scip/",
             "ScipPhp\\": "packages/scip-php/src/"
@@ -46,7 +46,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Bnomei\\ScipLaravel\\Tests\\": "tests/"
+            "Vanleo85\\ScipLaravel\\Tests\\": "tests/"
         }
     },
     "bin": [

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Enrichers\Console;
+namespace Vanleo85\ScipLaravel\Enrichers\Console;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\Enricher;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
-use Bnomei\ScipLaravel\Support\ConsoleGraphExtractor;
-use Bnomei\ScipLaravel\Support\ProjectFallbackSymbolResolver;
-use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\Enricher;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Support\ConsoleGraphExtractor;
+use Vanleo85\ScipLaravel\Support\ProjectFallbackSymbolResolver;
+use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use Scip\Occurrence;
 use Scip\SymbolInformation;
 use Scip\SymbolInformation\Kind;

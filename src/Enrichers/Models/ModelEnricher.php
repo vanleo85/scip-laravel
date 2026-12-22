@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Enrichers\Models;
+namespace Vanleo85\ScipLaravel\Enrichers\Models;
 
-use Bnomei\ScipLaravel\Application\LaravelContext;
-use Bnomei\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder;
-use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Bnomei\ScipLaravel\Pipeline\Enricher;
-use Bnomei\ScipLaravel\Pipeline\IndexPatch;
-use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Bnomei\ScipLaravel\Support\LiteralModelAttributeFinder;
-use Bnomei\ScipLaravel\Support\PhpModelMemberReferenceFinder;
-use Bnomei\ScipLaravel\Support\SourceRange;
-use Bnomei\ScipLaravel\Support\SurveyorTypeFormatter;
-use Bnomei\ScipLaravel\Support\VoltBladeModelMemberReferenceFinder;
-use Bnomei\ScipLaravel\Symbols\LaravelSymbolNormalizer;
+use Vanleo85\ScipLaravel\Application\LaravelContext;
+use Vanleo85\ScipLaravel\Application\RouteBoundModelScopeInventoryBuilder;
+use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Vanleo85\ScipLaravel\Pipeline\Enricher;
+use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Vanleo85\ScipLaravel\Support\LiteralModelAttributeFinder;
+use Vanleo85\ScipLaravel\Support\PhpModelMemberReferenceFinder;
+use Vanleo85\ScipLaravel\Support\SourceRange;
+use Vanleo85\ScipLaravel\Support\SurveyorTypeFormatter;
+use Vanleo85\ScipLaravel\Support\VoltBladeModelMemberReferenceFinder;
+use Vanleo85\ScipLaravel\Symbols\LaravelSymbolNormalizer;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\ModelInspector;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -504,7 +504,7 @@ final class ModelEnricher implements Enricher
     }
 
     /**
-     * @param list<\Bnomei\ScipLaravel\Support\PhpModelMemberReference> $references
+     * @param list<\Vanleo85\ScipLaravel\Support\PhpModelMemberReference> $references
      * @return array<string, list<string>>
      */
     private function referencedMethodNamesByModel(array $references): array

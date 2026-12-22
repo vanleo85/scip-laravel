@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Blade;
+namespace Vanleo85\ScipLaravel\Blade;
 
-use Bnomei\ScipLaravel\Support\SourceRange;
+use Vanleo85\ScipLaravel\Support\SourceRange;
 use PhpParser\Error;
 use PhpParser\Node;
 use PhpParser\Node\AttributeGroup;

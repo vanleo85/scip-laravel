@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Bnomei\ScipLaravel\Tests\Unit\Support;
+namespace Vanleo85\ScipLaravel\Tests\Unit\Support;
 
-use Bnomei\ScipLaravel\Enrichers\Inertia\InertiaEnricher;
-use Bnomei\ScipLaravel\Enrichers\Routes\RouteEnricher;
-use Bnomei\ScipLaravel\Support\PhpRouteDeclarationFinder;
-use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Bnomei\ScipLaravel\Support\RouteDepthExtractor;
+use Vanleo85\ScipLaravel\Enrichers\Inertia\InertiaEnricher;
+use Vanleo85\ScipLaravel\Enrichers\Routes\RouteEnricher;
+use Vanleo85\ScipLaravel\Support\PhpRouteDeclarationFinder;
+use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Vanleo85\ScipLaravel\Support\RouteDepthExtractor;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

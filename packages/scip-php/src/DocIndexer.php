@@ -15,23 +15,25 @@ use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Expr\StaticPropertyFetch;
 use PhpParser\Node\Expr\Variable;
-use PhpParser\Node\FunctionLike;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PhpParser\Node\Param;
 use PhpParser\Node\PropertyItem;
 use PhpParser\Node\Stmt\ClassConst;
+use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\EnumCase;
 use PhpParser\Node\Stmt\Function_;
+use PhpParser\Node\Stmt\Interface_;
 use PhpParser\Node\Stmt\Namespace_;
 use PhpParser\Node\Stmt\Property;
+use PhpParser\Node\Stmt\Trait_;
 use PHPStan\PhpDocParser\Ast\Attribute;
 use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocTagValueNode;
 use Scip\Occurrence;
+use Scip\Relationship;
 use Scip\SymbolInformation;
-use Scip\SymbolInformation\Kind;
 use Scip\SymbolRole;
 use Scip\SyntaxKind;
 use ScipPhp\Composer\Composer;
@@ -39,20 +41,13 @@ use ScipPhp\Parser\DocCommentParser;
 use ScipPhp\Parser\PosResolver;
 use ScipPhp\Types\Types;
 
-use function basename;
 use function array_slice;
 use function explode;
 use function implode;
 use function is_int;
 use function is_string;
 use function ltrim;
-use function preg_match;
-use function str_contains;
-use function str_ends_with;
-use function str_replace;
-use function strrpos;
 use function str_starts_with;
-use function substr;
 
 final class DocIndexer
 {
@@ -207,17 +202,114 @@ final class DocIndexer
             return;
         }
         $doc = $this->docGenerator->create($n);
-        $this->symbols[$symbol] = new SymbolInformation([
-            'symbol'        => $symbol,
-            'documentation' => $doc,
-        ]);
+        $relationships = $this->relationshipsFor($n, $symbol);
+        $this->symbols[$symbol] = new SymbolInformation(
+            $relationships === []
+                ? ['symbol' => $symbol, 'documentation' => $doc]
+                : ['symbol' => $symbol, 'documentation' => $doc, 'relationships' => $relationships],
+        );
         $this->occurrences[] = new Occurrence([
             'range'        => $pos->pos($posNode),
             'symbol'       => $symbol,
             'symbol_roles' => SymbolRole::Definition,
             'syntax_kind'  => $kind,
-            'enclosing_range' => $this->enclosingRange($pos, $posNode),
         ]);
+    }
+
+    /**
+     * @param  non-empty-string  $symbol
+     * @return list<Relationship>
+     */
+    private function relationshipsFor(
+        Const_|ClassLike|ClassMethod|EnumCase|Function_|Param|PropertyItem $n,
+        string $symbol,
+    ): array {
+        if ($n instanceof ClassLike) {
+            return $this->extractRelationships($n);
+        }
+        if ($n instanceof ClassMethod) {
+            return $this->extractMethodRelationships($n);
+        }
+        return [];
+    }
+
+    /**
+     * @return list<Relationship>
+     */
+    private function extractRelationships(ClassLike $n): array
+    {
+        $relationships = [];
+        foreach ($n->getTraitUses() as $traitUse) {
+            foreach ($traitUse->traits as $trait) {
+                $traitSymbol = $this->types->nameDef($trait);
+                if ($traitSymbol !== null) {
+                    $relationships[] = new Relationship([
+                        'symbol'            => $traitSymbol,
+                        'is_reference'      => true,
+                        'is_implementation' => true,
+                    ]);
+                }
+            }
+        }
+        if ($n instanceof Class_) {
+            if ($n->extends !== null) {
+                $parentSymbol = $this->types->nameDef($n->extends);
+                if ($parentSymbol !== null) {
+                    $relationships[] = new Relationship([
+                        'symbol'       => $parentSymbol,
+                        'is_reference' => true,
+                    ]);
+                }
+            }
+            foreach ($n->implements as $interface) {
+                $interfaceSymbol = $this->types->nameDef($interface);
+                if ($interfaceSymbol !== null) {
+                    $relationships[] = new Relationship([
+                        'symbol'            => $interfaceSymbol,
+                        'is_implementation' => true,
+                    ]);
+                }
+            }
+        } elseif ($n instanceof Interface_) {
+            foreach ($n->extends as $parentInterface) {
+                $parentSymbol = $this->types->nameDef($parentInterface);
+                if ($parentSymbol !== null) {
+                    $relationships[] = new Relationship([
+                        'symbol'       => $parentSymbol,
+                        'is_reference' => true,
+                    ]);
+                }
+            }
+        }
+        return $relationships;
+    }
+
+    /**
+     * @return list<Relationship>
+     */
+    private function extractMethodRelationships(ClassMethod $n): array
+    {
+        $relationships = [];
+        $parent = $n->getAttribute('parent');
+        if (!($parent instanceof ClassLike)) {
+            return $relationships;
+        }
+        $classSymbol = $this->namer->name($parent);
+        if ($classSymbol === null) {
+            return $relationships;
+        }
+        $methodName = $n->name->toString();
+        if ($methodName === '') {
+            return $relationships;
+        }
+        foreach ($this->types->getParentMethodSymbols($classSymbol, $methodName) as $parentMethodSymbol) {
+            $relationships[] = new Relationship([
+                'symbol'            => $parentMethodSymbol,
+                'is_implementation' => true,
+                'is_reference'      => true,
+            ]);
+        }
+        return $relationships;
     }
 
     /**
@@ -273,10 +365,8 @@ final class DocIndexer
             $ident = $this->namer->extractIdent($symbol);
             if ($this->composer->isDependency($ident)) {
                 $this->extSymbols[$symbol] = new SymbolInformation([
-                    'symbol' => $symbol,
-                    'display_name' => $this->externalDisplayName($symbol),
-                    'kind' => $this->externalKind($symbol),
-                    'documentation' => $this->externalDocumentation($symbol),
+                    'symbol'        => $symbol,
+                    'documentation' => [], // TODO(drj): build hover content
                 ]);
             }
         }
@@ -284,132 +374,8 @@ final class DocIndexer
         $this->occurrences[] = new Occurrence([
             'range'        => $pos->pos($posNode),
             'symbol'       => $symbol,
-            'symbol_roles' => $role === SymbolRole::UnspecifiedSymbolRole ? SymbolRole::ReadAccess : $role,
+            'symbol_roles' => $role,
             'syntax_kind'  => $kind,
-            'enclosing_range' => $this->enclosingRange($pos, $posNode),
         ]);
-    }
-
-    /**
-     * @return array<int>
-     */
-    private function enclosingRange(PosResolver $pos, Node $node): array
-    {
-        $parent = $node->getAttribute('parent');
-
-        while ($parent instanceof Node) {
-            if ($parent instanceof ClassLike || $parent instanceof FunctionLike) {
-                return $pos->pos($parent);
-            }
-
-            $parent = $parent->getAttribute('parent');
-        }
-
-        return [];
-    }
-
-    private function externalDisplayName(string $symbol): string
-    {
-        $descriptor = $this->externalDescriptor($symbol);
-
-        if ($descriptor === null || $descriptor === '') {
-            return $symbol;
-        }
-
-        if (preg_match('/#\\$([^.#]+)\\.$/', $descriptor, $matches) === 1) {
-            return '$' . $matches[1];
-        }
-
-        if (preg_match('/#([^.#()]+)\\(\\)\\.$/', $descriptor, $matches) === 1) {
-            return $matches[1] . '()';
-        }
-
-        if (preg_match('/#([^.#()]+)\\.$/', $descriptor, $matches) === 1) {
-            return $matches[1];
-        }
-
-        if (str_ends_with($descriptor, '#')) {
-            return basename(str_replace('/', DIRECTORY_SEPARATOR, substr($descriptor, 0, -1)));
-        }
-
-        if (str_ends_with($descriptor, '().')) {
-            return basename(str_replace('/', DIRECTORY_SEPARATOR, substr($descriptor, 0, -3))) . '()';
-        }
-
-        if (str_ends_with($descriptor, '.')) {
-            return basename(str_replace('/', DIRECTORY_SEPARATOR, substr($descriptor, 0, -1)));
-        }
-
-        return $descriptor;
-    }
-
-    private function externalKind(string $symbol): int
-    {
-        $descriptor = $this->externalDescriptor($symbol);
-
-        if ($descriptor === null || $descriptor === '') {
-            return Kind::Object;
-        }
-
-        return match (true) {
-            preg_match('/#\\$[^.#]+\\.$/', $descriptor) === 1 => Kind::Property,
-            preg_match('/#[^.#()]+\\(\\)\\.$/', $descriptor) === 1 => Kind::Method,
-            preg_match('/#[^.#()]+\\.$/', $descriptor) === 1 => Kind::Constant,
-            str_ends_with($descriptor, '#') => Kind::PBClass,
-            str_ends_with($descriptor, '().') => Kind::PBFunction,
-            str_ends_with($descriptor, '.') => Kind::Constant,
-            default => Kind::Object,
-        };
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function externalDocumentation(string $symbol): array
-    {
-        $descriptor = $this->externalDescriptor($symbol);
-
-        if ($descriptor === null || $descriptor === '') {
-            return [];
-        }
-
-        return match ($this->externalKind($symbol)) {
-            Kind::Property => ['External PHP property: ' . $this->externalQualifiedMember($descriptor, '::$')],
-            Kind::Method => ['External PHP method: ' . $this->externalQualifiedMember($descriptor, '::', '()')],
-            Kind::Constant => str_contains($descriptor, '#')
-                ? ['External PHP constant: ' . $this->externalQualifiedMember($descriptor, '::')]
-                : ['External PHP constant: ' . str_replace('/', '\\', substr($descriptor, 0, -1))],
-            Kind::PBClass => ['External PHP class: ' . str_replace('/', '\\', substr($descriptor, 0, -1))],
-            Kind::PBFunction => ['External PHP function: ' . str_replace('/', '\\', substr($descriptor, 0, -3)) . '()'],
-            default => [],
-        };
-    }
-
-    private function externalQualifiedMember(string $descriptor, string $separator, string $suffix = ''): string
-    {
-        if (preg_match('/^(.*)#\\$([^.#]+)\\.$/', $descriptor, $matches) === 1) {
-            return str_replace('/', '\\', $matches[1]) . $separator . $matches[2];
-        }
-
-        if (preg_match('/^(.*)#([^.#()]+)\\(\\)\\.$/', $descriptor, $matches) === 1) {
-            return str_replace('/', '\\', $matches[1]) . $separator . $matches[2] . $suffix;
-        }
-
-        if (preg_match('/^(.*)#([^.#()]+)\\.$/', $descriptor, $matches) === 1) {
-            return str_replace('/', '\\', $matches[1]) . $separator . $matches[2] . $suffix;
-        }
-
-        return str_replace('/', '\\', $descriptor);
-    }
-
-    private function externalDescriptor(string $symbol): ?string
-    {
-        $offset = strrpos($symbol, ' ');
-
-        if ($offset === false) {
-            return null;
-        }
-
-        return substr($symbol, $offset + 1);
     }
 }

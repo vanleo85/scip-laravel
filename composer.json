@@ -1,7 +1,7 @@
 {
-    "name": "bnomei/scip-laravel",
-    "description": "Laravel-aware SCIP index generation for Laravel applications.",
-    "homepage": "https://github.com/bnomei/scip-laravel",
+    "name": "vanleo85/scip-laravel",
+    "description": "Laravel-aware SCIP index generation (fork: PropertyHook + method-level relationships).",
+    "homepage": "https://github.com/vanleo85/scip-laravel",
     "type": "library",
     "keywords": [
         "laravel",
@@ -18,8 +18,8 @@
     ],
     "license": "MIT",
     "support": {
-        "issues": "https://github.com/bnomei/scip-laravel/issues",
-        "source": "https://github.com/bnomei/scip-laravel"
+        "issues": "https://github.com/vanleo85/scip-laravel/issues",
+        "source": "https://github.com/vanleo85/scip-laravel"
     },
     "require": {
         "php": "^8.3",

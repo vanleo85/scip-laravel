@@ -3,38 +3,7 @@
 
 declare(strict_types=1);
 
-/**
- * Resolve Composer autoload across upstream, composer-installed, and repo-vendored layouts.
- */
-$autoloadPath = $_composer_autoload_path ?? null;
-
-if (!is_string($autoloadPath) || $autoloadPath === '' || !is_file($autoloadPath)) {
-    foreach (
-        [
-            __DIR__ . '/../vendor/autoload.php',
-            __DIR__ . '/../../../autoload.php',
-            __DIR__ . '/../../../vendor/autoload.php',
-            __DIR__ . '/../../../../../autoload.php',
-        ] as $candidate
-    ) {
-        $resolved = realpath($candidate);
-
-        if ($resolved === false) {
-            continue;
-        }
-
-        $autoloadPath = $resolved;
-
-        break;
-    }
-}
-
-if (!is_string($autoloadPath) || $autoloadPath === '' || !is_file($autoloadPath)) {
-    fwrite(STDERR, "Cannot resolve Composer autoload for scip-php.\n");
-    exit(1);
-}
-
-require $autoloadPath;
+include $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
 
 use ScipPhp\Indexer;
 

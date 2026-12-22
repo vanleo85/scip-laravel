@@ -13,7 +13,6 @@ use ReflectionFunction;
 use RuntimeException;
 use ScipPhp\File\Reader;
 
-use function array_key_exists;
 use function array_keys;
 use function array_merge;
 use function array_slice;
@@ -26,10 +25,10 @@ use function explode;
 use function function_exists;
 use function get_defined_constants;
 use function get_included_files;
+use function getcwd;
 use function implode;
 use function interface_exists;
 use function is_array;
-use function is_dir;
 use function is_file;
 use function is_string;
 use function json_decode;
@@ -67,23 +66,11 @@ final class Composer
 
     private readonly ClassLoader $loader;
 
-    /** @var array<non-empty-string, array{name: non-empty-string, version: non-empty-string}> */
+    /** @var non-empty-array<non-empty-string, array{name: non-empty-string, version: non-empty-string}> */
     private array $pkgsByPaths;
 
     /** @var array<non-empty-string, scalar> */
     private readonly array $userConsts;
-
-    /** @var array<non-empty-string, ?non-empty-string> */
-    private array $findFileCache;
-
-    /** @var array<non-empty-string, bool> */
-    private array $isFromProjectCache;
-
-    /** @var array<non-empty-string, ?array{name: non-empty-string, version: non-empty-string}> */
-    private array $pkgCache;
-
-    /** @var array<non-empty-string, ?non-empty-string> */
-    private array $constFileCache;
 
     /**
      * @param  non-empty-string  $elem
@@ -102,7 +89,24 @@ final class Composer
         $autoload = is_array($json['autoload'] ?? null) ? $json['autoload'] : [];
         $autoloadDev = is_array($json['autoload-dev'] ?? null) ? $json['autoload-dev'] : [];
 
-        $this->scipPhpVendorDir = $this->resolveScipPhpVendorDir();
+        $scipPhpVendorDir = self::join(__DIR__, '..', '..', 'vendor');
+        if (realpath($scipPhpVendorDir) === false) {
+            // If the vendor directory relative to this file is not found, scip-php probably runs as a
+            // dev dependency of the project that it analyses and shares the vendor directory with it.
+            $cwd = getcwd();
+            if ($cwd === false) {
+                throw new RuntimeException("Cannot get the current working directory.");
+            }
+            $scipPhpVendorDir = self::join($cwd, 'vendor');
+            if (realpath($scipPhpVendorDir) === false) {
+                throw new RuntimeException("Invalid scip-php vendor directory: {$scipPhpVendorDir}.");
+            }
+        }
+        $scipPhpVendorDirRealPath = realpath($scipPhpVendorDir);
+        if ($scipPhpVendorDirRealPath === false) {
+            throw new RuntimeException("Cannot get absoute path to {$scipPhpVendorDir}.");
+        }
+        $this->scipPhpVendorDir = $scipPhpVendorDirRealPath;
 
         $bin = [];
         if (is_array($json['bin'] ?? null)) {
@@ -118,20 +122,40 @@ final class Composer
         if (
             is_array($json['config'] ?? null)
             && is_string($json['config']['vendor-dir'] ?? null)
-            && trim($json['config']['vendor-dir'], '/') !== ''
         ) {
-            $vendorDir = trim($json['config']['vendor-dir'], '/');
+            $dir = trim($json['config']['vendor-dir'], '/');
+            if ($dir !== '') {
+                $vendorDir = $dir;
+            }
         }
         $this->vendorDir = self::join($projectRoot, $vendorDir);
 
         $projectAutoload = Reader::read(self::join($this->vendorDir, 'autoload.php'));
         $scipPhpAutoload = Reader::read(self::join($this->scipPhpVendorDir, 'autoload.php'));
         $autoloadDir = $projectAutoload === $scipPhpAutoload ? $this->scipPhpVendorDir : $this->vendorDir;
-        $this->loader = require self::join($autoloadDir, 'autoload.php');
+        $loader = require self::join($autoloadDir, 'autoload.php');
+        if (!$loader instanceof ClassLoader) {
+            throw new RuntimeException("Cannot get autoload.php class loader.");
+        }
+        $this->loader = $loader;
 
         $installed = require self::join($this->vendorDir, 'composer', 'installed.php');
-        $this->pkgName = $installed['root']['name'];
-        $this->pkgVersion = $installed['root']['reference'] ?? $installed['root']['version'];
+
+        if (!is_array($installed) || !is_array($installed['root'])) {
+            throw new RuntimeException("Cannot get root element from installed.php.");
+        }
+
+        $pkgName = $installed['root']['name'];
+        if (!is_string($pkgName) || $pkgName === '') {
+            throw new RuntimeException("Cannot get package name.");
+        }
+        $this->pkgName = $pkgName;
+
+        $pkgVersion = $installed['root']['reference'] ?? $installed['root']['version'];
+        if (!is_string($pkgVersion) || $pkgVersion === '') {
+            throw new RuntimeException("Cannot get package version.");
+        }
+        $this->pkgVersion = $pkgVersion;
 
         $additionalClasses = [];
         foreach ($this->projectFiles as $f) {
@@ -145,18 +169,23 @@ final class Composer
         $this->loader->addClassMap($additionalClasses);
 
         $pkgsByPaths = [];
-        foreach ($installed['versions'] as $name => $info) {
-            // Replaced packages do not have an install path.
-            // See https://getcomposer.org/doc/04-schema.md#replace
-            if (!isset($info['install_path'])) {
-                continue;
-            }
-            $path = realpath($info['install_path']);
-            if ($path === false) {
-                throw new RuntimeException("Invalid install path of package {$name}: {$info['install_path']}.");
-            }
-            if ($name !== $this->pkgName) {
-                $pkgsByPaths[$path] = ['name' => $name, 'version' => $info['reference']];
+        if (is_array($installed['versions'])) {
+            foreach ($installed['versions'] as $name => $info) {
+                if (!is_string($name) || $name === '') {
+                    continue;
+                }
+                // Replaced packages do not have an install path.
+                // See https://getcomposer.org/doc/04-schema.md#replace
+                if (!is_array($info) || !is_string($info['install_path'] ?? null)) {
+                    continue;
+                }
+                $path = realpath($info['install_path']);
+                if ($path === false) {
+                    throw new RuntimeException("Invalid install path of package {$name}: {$info['install_path']}.");
+                }
+                if ($name !== $this->pkgName && is_string($info['reference']) && $info['reference'] !== '') {
+                    $pkgsByPaths[$path] = ['name' => $name, 'version' => $info['reference']];
+                }
             }
         }
 
@@ -194,44 +223,11 @@ final class Composer
         $this->loader->addClassMap($additionalClasses);
 
         $this->userConsts = get_defined_constants(categorize: true)['user'] ?? []; // @phpstan-ignore-line
-        $this->findFileCache = [];
-        $this->isFromProjectCache = [];
-        $this->pkgCache = [];
-        $this->constFileCache = [];
-    }
-
-    /** @return non-empty-string */
-    private function resolveScipPhpVendorDir(): string
-    {
-        foreach (
-            [
-                self::join(__DIR__, '..', '..', 'vendor'),
-                self::join(__DIR__, '..', '..', '..', '..', 'vendor'),
-                self::join(__DIR__, '..', '..', '..', '..'),
-                // Installed as a dependency of another package, e.g. vendor/bnomei/scip-laravel/packages/scip-php/.
-                self::join(__DIR__, '..', '..', '..', '..', '..', '..'),
-            ] as $candidate
-        ) {
-            $resolved = realpath($candidate);
-
-            if ($resolved === false) {
-                continue;
-            }
-
-            if (
-                is_file(self::join($resolved, 'autoload.php'))
-                && is_dir(self::join($resolved, 'jetbrains', 'phpstorm-stubs'))
-            ) {
-                return $resolved;
-            }
-        }
-
-        throw new RuntimeException('Invalid scip-php vendor directory.');
     }
 
     /**
      * @param  non-empty-string  $filename
-     * @return array<string, mixed>
+     * @return array<array-key, mixed>
      */
     private function parseJson(string $filename): array
     {
@@ -244,18 +240,27 @@ final class Composer
     }
 
     /**
-     * @param  array<string, mixed>  $autoload
-     * @return list<non-empty-string>
+     * @param  array<array-key, mixed>  $autoload
+     * @return array<int, non-empty-string>
      */
     private function loadProjectFiles(array $autoload): array
     {
         $generator = new ClassMapGenerator();
         $exclusionRegex = null;
         if (is_array($autoload['exclude-from-classmap'] ?? null) && count($autoload['exclude-from-classmap']) > 0) {
-            $exclusionRegex = '{(' . implode('|', $autoload['exclude-from-classmap']) . ')}';
+            $exclusions = [];
+            foreach ($autoload['exclude-from-classmap'] as $e) {
+                if (is_string($e) && $e !== '') {
+                    $exclusions[] = $e;
+                }
+            }
+            $exclusionRegex = '{(' . implode('|', $exclusions) . ')}';
         }
         if (is_array($autoload['classmap'] ?? null)) {
             foreach ($autoload['classmap'] as $path) {
+                if (!is_string($path) || $path === '') {
+                    continue;
+                }
                 $p = self::join($this->projectRoot, $path);
                 $generator->scanPaths($p, $exclusionRegex);
             }
@@ -292,7 +297,7 @@ final class Composer
     }
 
     /**
-     * @param  list<string>  $paths
+     * @param  array<array-key, mixed>  $paths
      * @return list<non-empty-string>
      */
     private function collectPaths(array $paths): array
@@ -303,8 +308,9 @@ final class Composer
                 continue;
             }
             $p = self::join($this->projectRoot, $p);
-            if (realpath($p) !== false) {
-                $files[] = realpath($p);
+            $p = realpath($p);
+            if ($p !== false) {
+                $files[] = $p;
             }
         }
         return $files;
@@ -359,10 +365,6 @@ final class Composer
      */
     public function findFile(string $ident): ?string
     {
-        if (array_key_exists($ident, $this->findFileCache)) {
-            return $this->findFileCache[$ident];
-        }
-
         $stub = $this->stub($ident);
         if ($stub !== null) {
             $f = self::join($this->scipPhpVendorDir, 'jetbrains', 'phpstorm-stubs', $stub);
@@ -370,17 +372,15 @@ final class Composer
             if ($f === false) {
                 throw new RuntimeException("Invalid path to stub file: {$stub}.");
             }
-
-            $this->findFileCache[$ident] = $f;
-
             return $f;
         }
 
         $f = $this->loader->findFile($ident);
-        if ($f !== false && realpath($f) !== false) {
-            $this->findFileCache[$ident] = realpath($f);
-
-            return $this->findFileCache[$ident];
+        if ($f !== false) {
+            $f = realpath($f);
+            if ($f !== false) {
+                return $f;
+            }
         }
 
         if (function_exists($ident)) {
@@ -388,8 +388,6 @@ final class Composer
             $f = $func->getFileName();
             if ($f !== false && $f !== '') {
                 if (!str_contains($f, $this->scipPhpVendorDir)) {
-                    $this->findFileCache[$ident] = $f;
-
                     return $f;
                 }
                 // In case of a conflict between a function defined in a dependency of scip-php
@@ -398,8 +396,6 @@ final class Composer
                 // analyzed instead.
                 $vendorFile = str_replace($this->scipPhpVendorDir, $this->vendorDir, $f);
                 if (is_file($vendorFile)) {
-                    $this->findFileCache[$ident] = $vendorFile;
-
                     return $vendorFile;
                 }
                 // If the file is not found in the vendor directory, we probably analyze
@@ -409,9 +405,7 @@ final class Composer
                 if ($f === null || $f === '') {
                     throw new RuntimeException("Invalid path to function file: {$func->getFileName()}.");
                 }
-                $this->findFileCache[$ident] = self::join($this->projectRoot, $f);
-
-                return $this->findFileCache[$ident];
+                return self::join($this->projectRoot, $f);
             }
         }
 
@@ -422,15 +416,10 @@ final class Composer
                 // In case the analyzed project uses composer classes, patch
                 // the path, so that the composer file of the project is analyzed.
                 // There is no support for the global composer init classes.
-                $this->findFileCache[$ident] = str_replace($this->scipPhpVendorDir, $this->vendorDir, $f);
-
-                return $this->findFileCache[$ident];
+                return str_replace($this->scipPhpVendorDir, $this->vendorDir, $f);
             }
         }
-
-        $this->findFileCache[$ident] = $this->findConstFile($ident);
-
-        return $this->findFileCache[$ident];
+        return $this->findConstFile($ident);
     }
 
     /**
@@ -439,30 +428,18 @@ final class Composer
      */
     public function pkg(string $ident): ?array
     {
-        if (array_key_exists($ident, $this->pkgCache)) {
-            return $this->pkgCache[$ident];
-        }
-
         if ($this->isStub($ident)) {
-            $this->pkgCache[$ident] = ['name' => 'php', 'version' => PHP_VERSION];
-
-            return $this->pkgCache[$ident];
+            return ['name' => 'php', 'version' => PHP_VERSION];
         }
         if ($this->isFromProject($ident)) {
-            $this->pkgCache[$ident] = ['name' => $this->pkgName, 'version' => $this->pkgVersion];
-
-            return $this->pkgCache[$ident];
+            return ['name' => $this->pkgName, 'version' => $this->pkgVersion];
         }
         $f = $this->findFile($ident);
         if ($f === null) {
-            $this->pkgCache[$ident] = null;
-
             return null;
         }
         foreach ($this->pkgsByPaths as $path => $info) {
             if (str_starts_with($f, $path)) {
-                $this->pkgCache[$ident] = $info;
-
                 return $info;
             }
         }
@@ -472,36 +449,22 @@ final class Composer
     /** @param  non-empty-string  $ident */
     private function isFromProject(string $ident): bool
     {
-        if (array_key_exists($ident, $this->isFromProjectCache)) {
-            return $this->isFromProjectCache[$ident];
-        }
-
         if (str_contains($ident, 'anon-class-') || str_contains($ident, 'anon-func-')) {
-            $this->isFromProjectCache[$ident] = true;
-
             return true;
         }
         if ($this->isStub($ident)) {
-            $this->isFromProjectCache[$ident] = false;
-
             return false;
         }
         $f = $this->findFile($ident);
         if ($f === null) {
-            $this->isFromProjectCache[$ident] = false;
-
             return false;
         }
         foreach (array_keys($this->pkgsByPaths) as $path) {
             if (str_starts_with($f, $path)) {
-                $this->isFromProjectCache[$ident] = false;
-
                 return false;
             }
         }
-        $this->isFromProjectCache[$ident] = !str_starts_with($f, $this->vendorDir);
-
-        return $this->isFromProjectCache[$ident];
+        return !str_starts_with($f, $this->vendorDir);
     }
 
     /** @param  non-empty-string  $ident */
@@ -528,13 +491,7 @@ final class Composer
      */
     private function findConstFile(string $c): ?string
     {
-        if (array_key_exists($c, $this->constFileCache)) {
-            return $this->constFileCache[$c];
-        }
-
         if (!isset($this->userConsts[$c])) {
-            $this->constFileCache[$c] = null;
-
             return null;
         }
 
@@ -555,33 +512,28 @@ final class Composer
 
         $files = get_included_files();
         foreach ($files as $f) {
-            if ($f === '' || realpath($f) === false) {
+            if ($f === '') {
+                continue;
+            }
+            $f = realpath($f);
+            if ($f === false) {
                 continue;
             }
 
             $content = Reader::read($f);
             if (preg_match($defineConstPattern, $content) === 1) {
-                $this->constFileCache[$c] = realpath($f);
-
-                return $this->constFileCache[$c];
+                return $f;
             }
             if (preg_match($assignConstPattern, $content) !== 1) {
                 continue;
             }
             if ($hasNs && preg_match($nsPattern, $content) === 1) {
-                $this->constFileCache[$c] = realpath($f);
-
-                return $this->constFileCache[$c];
+                return $f;
             }
             if (!$hasNs && preg_match($anyNsPattern, $content) === 0) {
-                $this->constFileCache[$c] = realpath($f);
-
-                return $this->constFileCache[$c];
+                return $f;
             }
         }
-
-        $this->constFileCache[$c] = null;
-
         return null;
     }
 }

@@ -54,7 +54,7 @@ final readonly class Indexer
         $this->parser = new Parser();
         $this->composer = new Composer($this->projectRoot);
         $this->namer = new SymbolNamer($this->composer);
-        $this->types = new Types($this->composer, $this->namer, $this->parser);
+        $this->types = new Types($this->composer, $this->namer);
     }
 
     public function index(): Index
@@ -66,7 +66,7 @@ final readonly class Indexer
         $extSymbols = [];
         foreach ($projectFiles as $filename) {
             $indexer = new DocIndexer($this->composer, $this->namer, $this->types);
-            $this->parser->traverse($filename, $indexer->index(...));
+            $this->parser->traverse($filename, $indexer, $indexer->index(...));
             $documents[] = new Document([
                 'language'          => Language::PHP,
                 'relative_path'     => str_replace($this->projectRoot . '/', '', $filename),

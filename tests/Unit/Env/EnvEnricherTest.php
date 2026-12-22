@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Env;
+namespace Bnomei\ScipLaravel\Tests\Unit\Env;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Config\RuntimeConfiguration;
-use Vanleo85\ScipLaravel\Config\RuntimeMode;
-use Vanleo85\ScipLaravel\Enrichers\Env\EnvEnricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Pipeline\Merge\IndexMerger;
-use Vanleo85\ScipLaravel\Support\DiagnosticsSink;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Vanleo85\ScipLaravel\Support\SurveyorMetadataRepository;
-use Vanleo85\ScipLaravel\Tests\Support\ScipIndexInspector;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Config\RuntimeConfiguration;
+use Bnomei\ScipLaravel\Config\RuntimeMode;
+use Bnomei\ScipLaravel\Enrichers\Env\EnvEnricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Pipeline\Merge\IndexMerger;
+use Bnomei\ScipLaravel\Support\DiagnosticsSink;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\SurveyorMetadataRepository;
+use Bnomei\ScipLaravel\Tests\Support\ScipIndexInspector;
 use Laravel\Surveyor\Analyzer\Analyzer;
 use PHPUnit\Framework\TestCase;
 use Scip\Index;
@@ -165,9 +165,9 @@ final class EnvEnricherTest extends TestCase
         );
     }
 
-    private function rangerSnapshot(array $environmentVariables): \Vanleo85\ScipLaravel\Application\RangerSnapshot
+    private function rangerSnapshot(array $environmentVariables): \Bnomei\ScipLaravel\Application\RangerSnapshot
     {
-        return new \Vanleo85\ScipLaravel\Application\RangerSnapshot(
+        return new \Bnomei\ScipLaravel\Application\RangerSnapshot(
             routes: [],
             models: [],
             enums: [],

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Pipeline;
+namespace Bnomei\ScipLaravel\Tests\Unit\Pipeline;
 
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Pipeline\Merge\IndexMerger;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Pipeline\Merge\IndexMerger;
 use PHPUnit\Framework\TestCase;
 use Scip\Diagnostic;
 use Scip\Document;
@@ -81,7 +81,7 @@ final class IndexMergerTest extends TestCase
         ]);
 
         $merged = (new IndexMerger())->merge($baseline, new IndexPatch(occurrences: [
-            new \Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch(documentPath: 'resources/views/example.blade.php', occurrence: new Occurrence([
+            new \Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch(documentPath: 'resources/views/example.blade.php', occurrence: new Occurrence([
                 'range' => [0, 1, 8],
                 'symbol' => 'laravel composer demo 1 routes/`acceptance.route`.',
                 'symbol_roles' => SymbolRole::ReadAccess,
@@ -97,7 +97,7 @@ final class IndexMergerTest extends TestCase
                 ],
                 'enclosing_range' => [0, 0, 20],
             ])),
-            new \Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch(documentPath: 'resources/views/example.blade.php', occurrence: new Occurrence([
+            new \Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch(documentPath: 'resources/views/example.blade.php', occurrence: new Occurrence([
                 'range' => [0, 1, 8],
                 'symbol' => 'laravel composer demo 1 routes/`acceptance.route`.',
                 'symbol_roles' => SymbolRole::ReadAccess,

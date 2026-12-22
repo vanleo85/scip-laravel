@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Livewire;
+namespace Bnomei\ScipLaravel\Enrichers\Livewire;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Application\LivewireComponentInventoryBuilder;
-use Vanleo85\ScipLaravel\Blade\BladeLiteralReference;
-use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
-use Vanleo85\ScipLaravel\Blade\VoltBladePreambleParser;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Vanleo85\ScipLaravel\Support\SourceRange;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Application\LivewireComponentInventoryBuilder;
+use Bnomei\ScipLaravel\Blade\BladeLiteralReference;
+use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
+use Bnomei\ScipLaravel\Blade\VoltBladePreambleParser;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\SourceRange;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use PhpParser\Node;
 use PhpParser\Node\AttributeGroup;
 use PhpParser\Node\Expr\MethodCall;

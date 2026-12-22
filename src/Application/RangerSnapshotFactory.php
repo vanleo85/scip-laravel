@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
 use Illuminate\Support\Collection;
 use Laravel\Ranger\Collectors\InertiaComponents;

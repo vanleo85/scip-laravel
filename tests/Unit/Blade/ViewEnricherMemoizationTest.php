@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Blade;
+namespace Bnomei\ScipLaravel\Tests\Unit\Blade;
 
-use Vanleo85\ScipLaravel\Enrichers\Views\ViewEnricher;
+use Bnomei\ScipLaravel\Enrichers\Views\ViewEnricher;
 use PHPUnit\Framework\TestCase;
 
 final class ViewEnricherMemoizationTest extends TestCase

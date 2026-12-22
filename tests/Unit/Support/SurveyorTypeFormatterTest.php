@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Support;
+namespace Bnomei\ScipLaravel\Tests\Unit\Support;
 
-use Vanleo85\ScipLaravel\Support\SurveyorTypeFormatter;
+use Bnomei\ScipLaravel\Support\SurveyorTypeFormatter;
 use Laravel\Surveyor\Types\TemplateTagType;
 use Laravel\Surveyor\Types\Type;
 use PHPUnit\Framework\TestCase;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Console;
+namespace Bnomei\ScipLaravel\Console;
 
-use Vanleo85\ScipLaravel\Application\IndexApplication;
+use Bnomei\ScipLaravel\Application\IndexApplication;
 use Throwable;
 
 use function count;

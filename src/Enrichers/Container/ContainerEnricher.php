@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Container;
+namespace Bnomei\ScipLaravel\Enrichers\Container;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\ContainerBindingExtractor;
-use Vanleo85\ScipLaravel\Support\ContainerBindingFact;
-use Vanleo85\ScipLaravel\Support\ProjectFallbackSymbolResolver;
-use Vanleo85\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\ContainerBindingExtractor;
+use Bnomei\ScipLaravel\Support\ContainerBindingFact;
+use Bnomei\ScipLaravel\Support\ProjectFallbackSymbolResolver;
+use Bnomei\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use ReflectionClass;
 use ReflectionException;
 use Scip\Occurrence;

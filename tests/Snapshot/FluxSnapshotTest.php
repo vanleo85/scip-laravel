@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Snapshot;
+namespace Bnomei\ScipLaravel\Tests\Snapshot;
 
-use Vanleo85\ScipLaravel\Tests\Support\AcceptanceTestCase;
-use Vanleo85\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
+use Bnomei\ScipLaravel\Tests\Support\AcceptanceTestCase;
+use Bnomei\ScipLaravel\Tests\Support\FluxAcceptanceFixture;
 
 use function file_get_contents;
 use function hash;

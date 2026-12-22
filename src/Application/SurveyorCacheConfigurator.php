@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
 use Composer\InstalledVersions;
 use Laravel\Surveyor\Analyzer\AnalyzedCache;

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Env;
+namespace Bnomei\ScipLaravel\Enrichers\Env;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\PhpLiteralCallFinder;
-use Vanleo85\ScipLaravel\Support\SourceRange;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\PhpLiteralCallFinder;
+use Bnomei\ScipLaravel\Support\SourceRange;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use Scip\Document;
 use Scip\Occurrence;
 use Scip\SymbolInformation;

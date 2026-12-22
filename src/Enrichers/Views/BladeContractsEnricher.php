@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Views;
+namespace Bnomei\ScipLaravel\Enrichers\Views;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Blade\BladeDirectiveScanner;
-use Vanleo85\ScipLaravel\Blade\BladeLayoutContractReference;
-use Vanleo85\ScipLaravel\Blade\BladeLivewireNavigationReference;
-use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\PhpRouteDeclarationFinder;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Blade\BladeDirectiveScanner;
+use Bnomei\ScipLaravel\Blade\BladeLayoutContractReference;
+use Bnomei\ScipLaravel\Blade\BladeLivewireNavigationReference;
+use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\PhpRouteDeclarationFinder;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use Laravel\Ranger\Components\Route as RangerRoute;
 use Scip\Occurrence;
 use Scip\SymbolInformation;

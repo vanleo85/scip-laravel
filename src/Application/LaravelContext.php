@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
-use Vanleo85\ScipLaravel\Config\RuntimeConfiguration;
-use Vanleo85\ScipLaravel\Config\RuntimeMode;
-use Vanleo85\ScipLaravel\Support\DiagnosticsSink;
-use Vanleo85\ScipLaravel\Support\SurveyorMetadataRepository;
+use Bnomei\ScipLaravel\Config\RuntimeConfiguration;
+use Bnomei\ScipLaravel\Config\RuntimeMode;
+use Bnomei\ScipLaravel\Support\DiagnosticsSink;
+use Bnomei\ScipLaravel\Support\SurveyorMetadataRepository;
 use Laravel\Surveyor\Analyzer\Analyzer;
 use Scip\Index;
 

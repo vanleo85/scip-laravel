@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Config;
+namespace Bnomei\ScipLaravel\Config;
 
 use RuntimeException;
 

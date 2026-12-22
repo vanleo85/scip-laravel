@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Support;
+namespace Bnomei\ScipLaravel\Support;
 
 final readonly class PhpRouteDeclaration
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Support;
+namespace Bnomei\ScipLaravel\Tests\Support;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;

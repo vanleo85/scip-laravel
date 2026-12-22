@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Enums;
+namespace Bnomei\ScipLaravel\Enrichers\Enums;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineEnumCaseSymbolResolver;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineEnumCaseSymbolResolver;
 use Laravel\Ranger\Components\Enum as RangerEnum;
 use ReflectionClass;
 use Scip\SymbolInformation;

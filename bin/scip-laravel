@@ -23,6 +23,6 @@ if (!$loaded) {
     exit(1);
 }
 
-use Vanleo85\ScipLaravel\Console\IndexCommand;
+use Bnomei\ScipLaravel\Console\IndexCommand;
 
 exit((new IndexCommand())->run($_SERVER['argv'] ?? []));

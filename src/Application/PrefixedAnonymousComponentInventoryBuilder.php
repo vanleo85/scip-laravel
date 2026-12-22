@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
-use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
+use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
 use Throwable;
 
 use function array_filter;

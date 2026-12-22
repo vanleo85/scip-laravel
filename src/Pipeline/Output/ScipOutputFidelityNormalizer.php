@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Pipeline\Output;
+namespace Bnomei\ScipLaravel\Pipeline\Output;
 
 use Scip\Document;
 use Scip\Index;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Config;
+namespace Bnomei\ScipLaravel\Config;
 
-use Vanleo85\ScipLaravel\Console\CliInput;
+use Bnomei\ScipLaravel\Console\CliInput;
 use ValueError;
 
 use function array_key_exists;

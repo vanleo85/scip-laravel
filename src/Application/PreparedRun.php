@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
-use Vanleo85\ScipLaravel\Config\RuntimeConfiguration;
+use Bnomei\ScipLaravel\Config\RuntimeConfiguration;
 
 final readonly class PreparedRun
 {

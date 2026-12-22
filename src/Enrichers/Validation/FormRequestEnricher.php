@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Validation;
+namespace Bnomei\ScipLaravel\Enrichers\Validation;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Vanleo85\ScipLaravel\Support\FormRequestMetadataExtractor;
-use Vanleo85\ScipLaravel\Support\FormRequestRouteParameterFinder;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Vanleo85\ScipLaravel\Support\RouteParameterContractInventoryBuilder;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Bnomei\ScipLaravel\Support\FormRequestMetadataExtractor;
+use Bnomei\ScipLaravel\Support\FormRequestRouteParameterFinder;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\RouteParameterContractInventoryBuilder;
 use Scip\Occurrence;
 use Scip\SymbolInformation;
 use Scip\SymbolRole;

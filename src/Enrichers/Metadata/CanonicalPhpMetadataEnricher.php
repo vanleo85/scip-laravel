@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Metadata;
+namespace Bnomei\ScipLaravel\Enrichers\Metadata;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineConstantSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Vanleo85\ScipLaravel\Support\PhpClassConstantFetchFinder;
-use Vanleo85\ScipLaravel\Support\PhpDeclaredClass;
-use Vanleo85\ScipLaravel\Support\PhpDeclaredClassFinder;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineConstantSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Bnomei\ScipLaravel\Support\PhpClassConstantFetchFinder;
+use Bnomei\ScipLaravel\Support\PhpDeclaredClass;
+use Bnomei\ScipLaravel\Support\PhpDeclaredClassFinder;
 use ReflectionClass;
 use ReflectionClassConstant;
 use ReflectionException;

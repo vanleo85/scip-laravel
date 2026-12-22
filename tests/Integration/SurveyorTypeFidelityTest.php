@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Integration;
+namespace Bnomei\ScipLaravel\Tests\Integration;
 
-use Vanleo85\ScipLaravel\Support\SurveyorMetadataRepository;
+use Bnomei\ScipLaravel\Support\SurveyorMetadataRepository;
 use Laravel\Surveyor\Analyzed\ClassResult;
 use Laravel\Surveyor\Analyzed\MethodResult;
 use Laravel\Surveyor\Analyzed\PropertyResult;

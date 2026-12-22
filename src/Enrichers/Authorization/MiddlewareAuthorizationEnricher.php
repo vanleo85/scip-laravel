@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Authorization;
+namespace Bnomei\ScipLaravel\Enrichers\Authorization;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselineClassSymbolResolver;
-use Vanleo85\ScipLaravel\Support\BaselineMethodSymbolResolver;
-use Vanleo85\ScipLaravel\Support\PhpAuthorizationReferenceFinder;
-use Vanleo85\ScipLaravel\Support\PhpRouteGuardReferenceFinder;
-use Vanleo85\ScipLaravel\Support\RouteGuardReference;
-use Vanleo85\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselineClassSymbolResolver;
+use Bnomei\ScipLaravel\Support\BaselineMethodSymbolResolver;
+use Bnomei\ScipLaravel\Support\PhpAuthorizationReferenceFinder;
+use Bnomei\ScipLaravel\Support\PhpRouteGuardReferenceFinder;
+use Bnomei\ScipLaravel\Support\RouteGuardReference;
+use Bnomei\ScipLaravel\Symbols\FrameworkExternalSymbolFactory;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use ReflectionClass;
 use ReflectionException;
 use Scip\Occurrence;

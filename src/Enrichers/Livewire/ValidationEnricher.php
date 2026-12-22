@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Enrichers\Livewire;
+namespace Bnomei\ScipLaravel\Enrichers\Livewire;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Application\LivewireComponentContext;
-use Vanleo85\ScipLaravel\Application\LivewireComponentInventoryBuilder;
-use Vanleo85\ScipLaravel\Blade\BladeDirectiveScanner;
-use Vanleo85\ScipLaravel\Blade\BladeRuntimeCache;
-use Vanleo85\ScipLaravel\Pipeline\DocumentOccurrencePatch;
-use Vanleo85\ScipLaravel\Pipeline\DocumentSymbolPatch;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
-use Vanleo85\ScipLaravel\Support\BaselinePropertySymbolResolver;
-use Vanleo85\ScipLaravel\Support\LivewireValidationExtractor;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Vanleo85\ScipLaravel\Support\ValidationKeyMetadata;
-use Vanleo85\ScipLaravel\Support\ValidationKeyOccurrence;
-use Vanleo85\ScipLaravel\Support\ValidationRuleFormatter;
-use Vanleo85\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
-use Vanleo85\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Application\LivewireComponentContext;
+use Bnomei\ScipLaravel\Application\LivewireComponentInventoryBuilder;
+use Bnomei\ScipLaravel\Blade\BladeDirectiveScanner;
+use Bnomei\ScipLaravel\Blade\BladeRuntimeCache;
+use Bnomei\ScipLaravel\Pipeline\DocumentOccurrencePatch;
+use Bnomei\ScipLaravel\Pipeline\DocumentSymbolPatch;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Support\BaselinePropertySymbolResolver;
+use Bnomei\ScipLaravel\Support\LivewireValidationExtractor;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\ValidationKeyMetadata;
+use Bnomei\ScipLaravel\Support\ValidationKeyOccurrence;
+use Bnomei\ScipLaravel\Support\ValidationRuleFormatter;
+use Bnomei\ScipLaravel\Symbols\ProjectSymbolPackageResolver;
+use Bnomei\ScipLaravel\Symbols\SyntheticSymbolNormalizer;
 use ReflectionClass;
 use Scip\Occurrence;
 use Scip\SymbolInformation;

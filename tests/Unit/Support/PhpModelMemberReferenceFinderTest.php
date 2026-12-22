@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Support;
+namespace Bnomei\ScipLaravel\Tests\Unit\Support;
 
-use Vanleo85\ScipLaravel\Support\PhpModelMemberReference;
-use Vanleo85\ScipLaravel\Support\PhpModelMemberReferenceFinder;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\PhpModelMemberReference;
+use Bnomei\ScipLaravel\Support\PhpModelMemberReferenceFinder;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
 use PHPUnit\Framework\TestCase;
 
 use function array_map;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Support;
+namespace Bnomei\ScipLaravel\Tests\Unit\Support;
 
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
-use Vanleo85\ScipLaravel\Support\VoltBladeModelMemberReferenceFinder;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\VoltBladeModelMemberReferenceFinder;
 use PHPUnit\Framework\TestCase;
 
 use function array_map;

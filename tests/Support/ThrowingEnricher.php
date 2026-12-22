@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Support;
+namespace Bnomei\ScipLaravel\Tests\Support;
 
-use Vanleo85\ScipLaravel\Application\LaravelContext;
-use Vanleo85\ScipLaravel\Pipeline\Enricher;
-use Vanleo85\ScipLaravel\Pipeline\IndexPatch;
+use Bnomei\ScipLaravel\Application\LaravelContext;
+use Bnomei\ScipLaravel\Pipeline\Enricher;
+use Bnomei\ScipLaravel\Pipeline\IndexPatch;
 use RuntimeException;
 
 final readonly class ThrowingEnricher implements Enricher

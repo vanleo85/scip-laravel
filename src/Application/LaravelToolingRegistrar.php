@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
 use Laravel\Ranger\Collectors\FormRequests;
 use Laravel\Ranger\Collectors\Response;

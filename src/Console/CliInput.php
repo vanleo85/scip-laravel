@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Console;
+namespace Bnomei\ScipLaravel\Console;
 
 final readonly class CliInput
 {

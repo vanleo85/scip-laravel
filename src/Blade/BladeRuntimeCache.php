@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Blade;
+namespace Bnomei\ScipLaravel\Blade;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;

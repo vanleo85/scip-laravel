@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Blade;
+namespace Bnomei\ScipLaravel\Blade;
 
-use Vanleo85\ScipLaravel\Support\SourceRange;
+use Bnomei\ScipLaravel\Support\SourceRange;
 
 final readonly class BladeLiteralReference
 {

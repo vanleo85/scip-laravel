@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
-use Vanleo85\ScipLaravel\Support\PipelineWarning;
+use Bnomei\ScipLaravel\Support\PipelineWarning;
 
 final readonly class ExecutionResult
 {

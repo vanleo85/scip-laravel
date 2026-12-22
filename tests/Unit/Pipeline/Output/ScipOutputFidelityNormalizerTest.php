@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Unit\Pipeline\Output;
+namespace Bnomei\ScipLaravel\Tests\Unit\Pipeline\Output;
 
-use Vanleo85\ScipLaravel\Pipeline\Output\ScipOutputFidelityNormalizer;
+use Bnomei\ScipLaravel\Pipeline\Output\ScipOutputFidelityNormalizer;
 use PHPUnit\Framework\TestCase;
 use Scip\Document;
 use Scip\Index;

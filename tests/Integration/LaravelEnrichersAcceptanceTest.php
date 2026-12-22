@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Tests\Integration;
+namespace Bnomei\ScipLaravel\Tests\Integration;
 
-use Vanleo85\ScipLaravel\Tests\Support\AcceptanceTestCase;
+use Bnomei\ScipLaravel\Tests\Support\AcceptanceTestCase;
 use Scip\PositionEncoding;
 use Scip\SymbolInformation\Kind;
 use Scip\SymbolRole;

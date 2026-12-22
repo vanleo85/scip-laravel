@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Pipeline\Baseline;
+namespace Bnomei\ScipLaravel\Pipeline\Baseline;
 
 use Scip\Index;
 use ScipPhp\Indexer;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Vanleo85\ScipLaravel\Application;
+namespace Bnomei\ScipLaravel\Application;
 
-use Vanleo85\ScipLaravel\Support\PhpRouteDeclaration;
-use Vanleo85\ScipLaravel\Support\PhpRouteDeclarationFinder;
-use Vanleo85\ScipLaravel\Support\ProjectPhpAnalysisCache;
+use Bnomei\ScipLaravel\Support\PhpRouteDeclaration;
+use Bnomei\ScipLaravel\Support\PhpRouteDeclarationFinder;
+use Bnomei\ScipLaravel\Support\ProjectPhpAnalysisCache;
 use Illuminate\Routing\Router;
 use Laravel\Ranger\Components\Model as RangerModel;
 use PhpParser\Node;
@@ -45,7 +45,7 @@ final class RouteBoundModelScopeInventoryBuilder
     public function __construct(
         private readonly PhpRouteDeclarationFinder $routeDeclarationFinder = new PhpRouteDeclarationFinder(),
         private readonly LivewireComponentInventoryBuilder $componentInventoryBuilder = new LivewireComponentInventoryBuilder(),
-        private readonly \Vanleo85\ScipLaravel\Support\RouteDepthExtractor $routeDepthExtractor = new \Vanleo85\ScipLaravel\Support\RouteDepthExtractor(),
+        private readonly \Bnomei\ScipLaravel\Support\RouteDepthExtractor $routeDepthExtractor = new \Bnomei\ScipLaravel\Support\RouteDepthExtractor(),
         ?ProjectPhpAnalysisCache $analysisCache = null,
         private readonly NodeFinder $nodeFinder = new NodeFinder(),
     ) {
